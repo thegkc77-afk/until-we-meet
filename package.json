@@ -1,0 +1,16 @@
+{
+  "name": "until-we-meet",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Until We Meet - a two-world pixel puzzle adventure",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test:e2e": "node tests/playtest.mjs"
+  },
+  "dependencies": { "phaser": "^3.90.0" },
+  "devDependencies": { "@types/node": "^22.10.2", "playwright": "^1.49.1", "typescript": "^5.7.2", "vite": "^6.0.7" }
+}
