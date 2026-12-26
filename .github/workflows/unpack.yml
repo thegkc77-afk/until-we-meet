@@ -8,21 +8,23 @@ on:
 permissions:
   contents: write
   actions: write
-  workflows: write
 
 jobs:
   unpack:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack the archive, replace the deploy workflow, commit the tree
+      - name: Unpack the archive and commit the real file tree
         run: |
           set -euo pipefail
+          if [ ! -f uwm-project.tar.gz.b64 ]; then
+            echo "archive already unpacked"
+            exit 0
+          fi
           base64 -d uwm-project.tar.gz.b64 > /tmp/project.tar.gz
           tar xzf /tmp/project.tar.gz -C .
           rm -f uwm-project.tar.gz.b64
-          echo "bmFtZTogQnVpbGQgYW5kIGRlcGxveSB0byBHaXRIdWIgUGFnZXMKCm9uOgogIHB1c2g6CiAgICBicmFuY2hlczogW21haW5dCiAgd29ya2Zsb3dfZGlzcGF0Y2g6CgpwZXJtaXNzaW9uczoKICBjb250ZW50czogcmVhZAogIHBhZ2VzOiB3cml0ZQogIGlkLXRva2VuOiB3cml0ZQoKY29uY3VycmVuY3k6CiAgZ3JvdXA6IHBhZ2VzCiAgY2FuY2VsLWluLXByb2dyZXNzOiB0cnVlCgpqb2JzOgogIGJ1aWxkOgogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdAogICAgc3RlcHM6CiAgICAgIC0gdXNlczogYWN0aW9ucy9jaGVja291dEB2NAogICAgICAtIHVzZXM6IGFjdGlvbnMvc2V0dXAtbm9kZUB2NAogICAgICAgIHdpdGg6CiAgICAgICAgICBub2RlLXZlcnNpb246IDIwCiAgICAgIC0gbmFtZTogSW5zdGFsbCBkZXBlbmRlbmNpZXMKICAgICAgICBydW46IG5wbSBjaSB8fCBucG0gaW5zdGFsbAogICAgICAtIG5hbWU6IFR5cGUgY2hlY2sgYW5kIGJ1aWxkCiAgICAgICAgcnVuOiBucG0gcnVuIGJ1aWxkCiAgICAgIC0gdXNlczogYWN0aW9ucy9jb25maWd1cmUtcGFnZXNAdjUKICAgICAgLSB1c2VzOiBhY3Rpb25zL3VwbG9hZC1wYWdlcy1hcnRpZmFjdEB2MwogICAgICAgIHdpdGg6CiAgICAgICAgICBwYXRoOiBkaXN0CgogIGRlcGxveToKICAgIG5lZWRzOiBidWlsZAogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdAogICAgZW52aXJvbm1lbnQ6CiAgICAgIG5hbWU6IGdpdGh1Yi1wYWdlcwogICAgICB1cmw6ICR7eyBzdGVwcy5kZXBsb3ltZW50Lm91dHB1dHMucGFnZV91cmwgfX0KICAgIHN0ZXBzOgogICAgICAtIGlkOiBkZXBsb3ltZW50CiAgICAgICAgdXNlczogYWN0aW9ucy9kZXBsb3ktcGFnZXNAdjQK" | base64 -d > .github/workflows/deploy.yml
-          git rm -q .github/workflows/unpack.yml
+          find . -path ./.git -prune -o -type f -exec chmod 644 {} +
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
