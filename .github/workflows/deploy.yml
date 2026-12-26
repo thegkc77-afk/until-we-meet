@@ -19,12 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack the source if it is still archived
-        run: |
-          if [ -f uwm-project.tar.gz.b64 ]; then
-            base64 -d uwm-project.tar.gz.b64 > /tmp/project.tar.gz
-            tar xzf /tmp/project.tar.gz
-          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 20
