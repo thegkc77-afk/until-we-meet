@@ -1,6 +1,8 @@
 name: Unpack the source into the repository
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
