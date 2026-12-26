@@ -21,9 +21,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack the source
         run: |
-          base64 -d project.tar.gz.b64 > project.tar.gz
-          tar xzf project.tar.gz
-          rm -f project.tar.gz
+          base64 -d uwm-project.tar.gz.b64 > uwm-project.tar.gz
+          tar xzf uwm-project.tar.gz
+          rm -f uwm-project.tar.gz
           ls -la
       - uses: actions/setup-node@v4
         with:
